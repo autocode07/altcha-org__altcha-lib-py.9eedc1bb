@@ -265,34 +265,44 @@ def create_challenge(options):
     Returns:
         Challenge: The generated challenge.
     """
-    algorithm = options.algorithm or DEFAULT_ALGORITHM
-    max_number = options.max_number or DEFAULT_MAX_NUMBER
-    salt_length = options.salt_length or DEFAULT_SALT_LENGTH
-
-    salt = (
-        options.salt
-        or base64.b16encode(random_bytes(salt_length)).decode("utf-8").lower()
-    )
-    number = options.number or random_int(max_number)
-
-    salt_params = {}
-    if "?" in salt:
-        salt, salt_query = salt.split("?", 2)
-        salt_params = dict(urllib.parse.parse_qsl(salt_query))
-
-    if options.expires:
-        salt_params["expires"] = str(int(time.mktime(options.expires.timetuple())))
-
-    if options.params:
-        salt_params.update(options.params)
-
-    if salt_params:
-        salt += "?" + urllib.parse.urlencode(salt_params)
-
-    challenge = hash_hex(algorithm, (salt + str(number)).encode())
-    signature = hmac_hex(algorithm, challenge.encode(), options.hmac_key)
-
-    return Challenge(algorithm, challenge, max_number, salt, signature)
+    # Generate salt if not provided
+    if options.salt:
+        salt = options.salt
+    else:
+        salt_bytes = random_bytes(options.salt_length)
+        salt = base64.b64encode(salt_bytes).decode().rstrip('=')
+    
+    # Add parameters to salt if any exist
+    if options.expires or options.params:
+        params = {}
+        if options.expires:
+            # Convert datetime to timestamp if needed
+            if hasattr(options.expires, 'timestamp'):
+                params['expires'] = str(int(options.expires.timestamp()))
+            else:
+                params['expires'] = str(options.expires)
+        
+        # Add any additional parameters
+        params.update(options.params)
+        
+        # Encode parameters as query string
+        query_string = urllib.parse.urlencode(params)
+        salt = salt + '?' + query_string
+    
+    # Generate number if not provided
+    if options.number:
+        number = options.number
+    else:
+        number = random_int(options.max_number)
+    
+    # Create challenge hash
+    challenge_data = salt + str(number)
+    challenge = hash_hex(options.algorithm, challenge_data.encode())
+    
+    # Create HMAC signature
+    signature = hmac_hex(options.algorithm, challenge.encode(), options.hmac_key)
+    
+    return Challenge(options.algorithm, challenge, options.max_number, salt, signature)
 
 
 def verify_solution(payload, hmac_key, check_expires):
