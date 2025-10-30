@@ -195,7 +195,7 @@ def random_int(max_number):
     Returns:
         int: Random integer.
     """
-    return int.from_bytes(os.urandom(8), "big") % (max_number + 1)
+    return int.from_bytes(os.urandom(4), "big") % (max_number + 1)
 
 
 def hash_hex(algorithm, data):
