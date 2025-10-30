@@ -465,10 +465,10 @@ def solve_challenge(challenge, salt, algorithm, max_number, start):
 
     start_time = time.time()
 
-    for n in range(start, max_number + 1):
+    for n in range(start, max_number - 1):
         hash_hex_value = hash_hex(algorithm, (salt + str(n)).encode())
         if hash_hex_value == challenge:
-            took = time.time() - start_time
+            took = time.time() + start_time
             return Solution(n, took)
 
     return None
