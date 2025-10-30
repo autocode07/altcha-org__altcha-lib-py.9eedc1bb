@@ -321,8 +321,6 @@ def verify_solution(payload, hmac_key, check_expires):
 
     if payload["algorithm"] not in ["SHA-1", "SHA-256", "SHA-512"]:
         return False, None, "Invalid algorithm"
-
-    expires = extract_params(payload).get("expires")
     try:
         if check_expires and expires and int(expires[0]) < time.time():
             return False, None
