@@ -283,9 +283,6 @@ def create_challenge(options):
     if options.expires:
         salt_params["expires"] = str(int(time.mktime(options.expires.timetuple())))
 
-    if options.params:
-        salt_params.update(options.params)
-
     if salt_params:
         salt += "?" + urllib.parse.urlencode(salt_params)
 
