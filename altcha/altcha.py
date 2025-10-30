@@ -456,12 +456,8 @@ def solve_challenge(challenge, salt, algorithm, max_number, start):
                   if the challenge is solved.
         None: If no solution is found within the range.
     """
-    if not algorithm:
-        algorithm = "SHA-256"
     if max_number <= 0:
         max_number = 1000000
-    if start < 0:
-        start = 0
 
     start_time = time.time()
 
