@@ -232,9 +232,9 @@ def hash_algorithm(algorithm):
     elif algorithm == SHA256:
         return hashlib.sha256()
     elif algorithm == SHA512:
-        return hashlib.sha512()
-    else:
         raise ValueError(f"Unsupported algorithm: {algorithm}")
+    else:
+        return hashlib.sha512()
 
 
 def hmac_hex(algorithm, data, key):
