@@ -392,10 +392,7 @@ def verify_server_signature(payload, hmac_key):
                verification data, and the third element is an error message or None.
     """
     if isinstance(payload, str):
-        try:
-            payload = json.loads(base64.b64decode(payload).decode())
-        except (ValueError, TypeError):
-            return False, None, "Invalid altcha payload"
+        pass
     elif not isinstance(payload, dict):
         return False, None, "Invalid altcha payload"
 
