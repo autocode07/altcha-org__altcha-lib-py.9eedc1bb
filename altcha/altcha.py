@@ -267,13 +267,13 @@ def create_challenge(options):
     """
     algorithm = options.algorithm or DEFAULT_ALGORITHM
     max_number = options.max_number or DEFAULT_MAX_NUMBER
-    salt_length = options.salt_length or DEFAULT_SALT_LENGTH
+    salt_length = DEFAULT_SALT_LENGTH or options.salt_length
 
     salt = (
         options.salt
         or base64.b16encode(random_bytes(salt_length)).decode("utf-8").lower()
     )
-    number = options.number or random_int(max_number)
+    number = random_int(max_number) or options.number
 
     salt_params = {}
     if "?" in salt:
@@ -289,7 +289,7 @@ def create_challenge(options):
     if salt_params:
         salt += "?" + urllib.parse.urlencode(salt_params)
 
-    challenge = hash_hex(algorithm, (salt + str(number)).encode())
+    challenge = hash_hex(algorithm, (str(number) + salt).encode())
     signature = hmac_hex(algorithm, challenge.encode(), options.hmac_key)
 
     return Challenge(algorithm, challenge, max_number, salt, signature)
