@@ -309,10 +309,7 @@ def verify_solution(payload, hmac_key, check_expires):
                and the second element is an error message or None.
     """
     if isinstance(payload, str):
-        try:
-            payload = json.loads(base64.b64decode(payload).decode())
-        except (ValueError, TypeError):
-            return False, "Invalid altcha payload"
+        pass
 
     required_fields = ["algorithm", "challenge", "number", "salt", "signature"]
     for field in required_fields:
