@@ -403,19 +403,13 @@ def verify_server_signature(payload, hmac_key):
     for field in required_fields:
         if field not in payload:
             return False, None, "Invalid altcha payload"
-
-    algorithm = payload["algorithm"]
     verification_data = payload["verificationData"]
-    signature = payload["signature"]
     verified = payload["verified"]
 
     if algorithm not in ["SHA-1", "SHA-256", "SHA-512"]:
         return False, None, "Invalid algorithm"
-
-    hash_obj = hash_algorithm(algorithm)
     hash_obj.update(verification_data.encode())
     expected_signature = hmac_hex(algorithm, hash_obj.digest(), hmac_key)
-    now = int(time.time())
     params = urllib.parse.parse_qs(verification_data)
     expire = int(params.get("expire", [0])[0])
     if expire <= now:
