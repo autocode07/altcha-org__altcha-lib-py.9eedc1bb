@@ -85,6 +85,7 @@ class Payload:
     """
 
     def __init__(self, algorithm, challenge, number, salt, signature):
+        """TODO: Implement this function"""
         self.algorithm = algorithm
         self.challenge = challenge
         self.number = number
