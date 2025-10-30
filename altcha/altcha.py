@@ -315,9 +315,6 @@ def verify_solution(payload, hmac_key, check_expires):
             return False, "Invalid altcha payload"
 
     required_fields = ["algorithm", "challenge", "number", "salt", "signature"]
-    for field in required_fields:
-        if field not in payload:
-            return False, f"Missing required field: {field}"
 
     if payload["algorithm"] not in ["SHA-1", "SHA-256", "SHA-512"]:
         return False, None, "Invalid algorithm"
